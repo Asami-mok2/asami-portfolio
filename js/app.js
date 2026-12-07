@@ -85,7 +85,7 @@
       href: "works/robotics.html",
       img: "./public/images/robotics/preview.png",
       alt: "お菓子袋ラッピングサポートロボのイメージ",
-      desc: "お菓子袋のラッピング工程を支援するロボット構想。CAD設計と3Dプリンターで蛇腹折り用の治具を製作し、挟み込み式の固定機構を検証しました。",
+      desc: "ラッピングの蛇腹折り工程を支援するロボットの構想と治具の試作。Tinkercadで設計した治具を3Dプリンターで出力し、固定方法を挟み込み式に見直したうえで、動作の流れを人の手で検証しました。",
       tags: ["CAD", "3Dプリンター"],
     },
     {
@@ -93,7 +93,7 @@
       href: "works/designhub.html",
       img: "./public/images/designhub/cover.png",
       alt: "DesignHub のイメージ",
-      desc: "Web上にあるフリー素材を検索・閲覧・管理できるスマートフォンアプリ。カテゴリやキーワードから素材を探し、利用条件をひと目で確認できるようにしました。",
+      desc: "フリー素材の検索と利用条件の確認を1つにまとめたスマートフォンアプリのUIデザイン。Figmaで画面設計からプロトタイプまでを作成し、Figma Makeで情報の整理や操作性を改善しました。",
       tags: ["Figma", "Figma Make", "UI/UX"],
     },
   ];

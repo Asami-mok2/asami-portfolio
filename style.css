@@ -303,6 +303,56 @@ a {
   min-width: 0;
 }
 
+/* 志望職種 */
+.hero__role {
+  margin-top: 18px;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+  animation: heroFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.15s;
+}
+.hero__role strong {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* 制作物への入口ボタン＋GitHubリンク */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 24px;
+}
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background-color: var(--accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  animation: heroFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.18s;
+}
+.hero__cta:hover,
+.hero__cta:focus-visible {
+  background-color: var(--fg);
+  border-color: var(--fg);
+  transform: translateY(-2px);
+  outline: none;
+}
+.hero__actions .hero__github {
+  margin-top: 0;
+}
+
 .hero__github {
   display: inline-flex;
   align-items: center;
@@ -372,7 +422,8 @@ a {
   align-items: flex-end;
   gap: 32px;
   padding-left: clamp(0px, 1vw, 12px);
-  margin-top: -60px;
+  /* 志望職種・制作物ボタンを追加した分、引き上げ量を-60pxから縮小 */
+  margin-top: -20px;
 }
 .hero__jp {
   max-width: 40ch;
@@ -855,6 +906,14 @@ a {
   color: var(--accent);
 }
 
+/* カード表示用の要素（860px以下でのみ表示。PCでは右のプレビューが担う） */
+.worktab__thumb,
+.worktab__desc,
+.worktab__tags,
+.worktab__cta {
+  display: none;
+}
+
 /* 右：ビューパネル（クリックで詳細ページへ） */
 .workpanel__view {
   display: flex;
@@ -1086,6 +1145,16 @@ a {
   font-size: clamp(2.1rem, 5vw, 3.8rem);
   line-height: 1.15;
   letter-spacing: -0.01em;
+}
+/* 詳細ページ冒頭の概要（1〜2文） */
+.detail-lead {
+  max-width: 46em;
+  font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+  line-height: 1.9;
+  color: var(--fg);
+}
+.detail-lead:empty {
+  display: none;
 }
 .detail-tags {
   list-style: none;
@@ -2167,6 +2236,99 @@ a.work-pager__item:focus-visible .work-pager__title {
   }
   .hero__jp {
     max-width: 52ch;
+  }
+
+  /* 制作物一覧：ホバーできない画面幅では、作品ごとのカードとして表示する */
+  .workpanel__view {
+    display: none;
+  }
+  .workpanel__list {
+    gap: 20px;
+  }
+  .worktab,
+  .worktab.is-active {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0 12px;
+    padding: 0 0 22px;
+    overflow: hidden;
+    border-color: var(--line);
+    border-radius: 18px;
+    background-color: var(--surface);
+    box-shadow: 0 24px 50px -40px rgba(51, 41, 43, 0.5);
+  }
+  .worktab:hover,
+  .worktab:focus-visible {
+    transform: none;
+    border-color: var(--accent);
+  }
+  .worktab.is-active .worktab__name {
+    color: var(--fg);
+  }
+  .worktab__thumb {
+    display: block;
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+    margin-bottom: 18px;
+    overflow: hidden;
+    background-color: var(--bg-soft);
+  }
+  .worktab__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .worktab__no {
+    padding-left: 20px;
+    line-height: 1.9;
+  }
+  .worktab__main {
+    gap: 4px;
+    padding-right: 20px;
+  }
+  .worktab__name {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  .worktab__desc {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--fg-muted);
+  }
+  .worktab__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .worktab__tags span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+    color: var(--fg-muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 12px;
+  }
+  .worktab__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    margin-top: 18px;
+    padding: 10px 20px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+  .worktab__arrow {
+    display: none;
   }
 }
 
